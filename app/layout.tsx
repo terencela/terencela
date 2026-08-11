@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Terence La : AI Candidate Dossier & Product Portfolio",
+  title: "Terence La · AI Product Builder, Zurich",
   description:
-    "A living portfolio of ventures, prototypes and experiments by Terence La.",
+    "Building AI systems that understand people. Founder, Forbes 30 Under 30, AI Lead at Zurich Airport.",
   other: {
     "theme-color": "#07080b",
   },

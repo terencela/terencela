@@ -38,13 +38,13 @@ const targetedRoles = [
   },
   {
     company: "Google",
-    role: "AI Sales Lead / GTM",
+    role: "Forward Deployed Engineer III",
     location: "Zurich",
     path: "/google",
     domain: "google.terencela.com",
     accentColor: "#4285f4",
     icon: TrendingUp,
-    tagline: "Vertex AI and Gemini ecosystem growth",
+    tagline: "Vertex AI deployments and Gemini agent workflows",
   },
   {
     company: "Salesforce",
@@ -276,7 +276,7 @@ export default function HomeClient() {
               return (
                 <Link
                   key={role.company}
-                  href={role.path}
+                  href={`https://${role.domain}`}
                   className="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 transition-colors hover:border-zinc-600"
                 >
                   <div
