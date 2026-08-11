@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Bot,
   Building2,
+  Cpu,
   Database,
   FileText,
   MessageSquareText,
@@ -15,8 +16,7 @@ import {
   ShieldCheck,
   Sparkles,
   Users,
-  Target,
-  Rocket,
+  Workflow,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { DossierBackground } from "@/app/components/shared/DossierBackground";
@@ -96,51 +96,51 @@ const credibilityLogos = [
 
 const deployments: DeploymentExample[] = [
   {
-    title: "Zurich Airport - AI Vendor Evaluation",
-    subtitle: "Buyer-side evaluation of OpenAI, Azure and Google Cloud for 85K annual calls.",
+    title: "Zurich Airport - Voice AI Agent",
+    subtitle: "Voice AI for 85K annual calls. Discovery through formal tender.",
     challenge:
       "Regulated environment, multi-stakeholder, trust constraints.",
     stats: [
       { value: "~85K", label: "calls/year" },
-      { value: "3", label: "vendors evaluated" },
+      { value: "8 FTE", label: "call center" },
       { value: "Regulated", label: "environment" },
     ],
     role: [
-      "Workload mapping",
-      "Vendor shortlist",
-      "Technical scoring",
-      "Legal and procurement",
-      "PoC oversight",
+      "Discovery",
+      "Use-case prioritisation",
+      "Architecture and prototype",
+      "Vendor evaluation",
+      "Governance",
     ],
     outcomeHighlight: "PoC in two weeks.",
-    outcome: "Formal tender initiated. I know what closes technical sign-off.",
+    outcome: "Formal tender initiated. Procurement ongoing.",
   },
   {
-    title: "KI-Unlocked - Enterprise AI Sales",
-    subtitle: "Sold AI workflows into 10+ regulated Swiss accounts as founder.",
-    challenge: "Long cycles, compliance questions, no budget owner.",
+    title: "ZRH Insider - Employee App Rebuild",
+    subtitle: "Three codebases merged into one foundation for 35K employees.",
+    challenge: "Fragmented Android/iOS slowed delivery.",
     stats: [
-      { value: "10+", label: "enterprise clients" },
-      { value: "40%", label: "workflow reduction" },
+      { value: "35K", label: "employees" },
+      { value: "3 to 1", label: "codebases merged" },
     ],
     role: [
-      "Outbound and discovery",
-      "Scoped POVs before contract",
-      "Technical objection handling",
+      "Rebuilt app foundation in one month",
+      "Consolidated architecture for faster rollout",
+      "Designed engagement loops",
     ],
-    outcomeHighlight: "Revenue from day one.",
-    outcome: "$0.5M through funnels, workshops and delivery.",
+    outcomeHighlight: "Shipped.",
+    outcome: "Externally quoted at CHF 350K. Scalable base for future features.",
   },
   {
     title: "Engineering Office LAJO - AI-Native Operations",
-    subtitle: "Won paid workshop before the first sales meeting.",
+    subtitle: "Company knowledge base powering proposals and project intelligence.",
     challenge: "Scattered data, manual proposal work, zero prep time.",
     stats: [
       { value: "98%", label: "accuracy rate" },
       { value: "60%", label: "time saved per proposal" },
     ],
     role: [
-      "PoC ready before first call",
+      "PoC ready before first sales meeting",
       "OCR + model routing + RAG pipeline",
       "Secured paid workshop, now in delivery",
     ],
@@ -221,52 +221,49 @@ const selectedProjects: SelectedProject[] = [
   },
 ];
 
-const GOOGLE_ACCENT = "#4285f4";
-
 const accentStyles = {
-  "--hero-accent": GOOGLE_ACCENT,
+  "--hero-accent": "#4285f4",
 } as CSSProperties;
 
-const gtmStages = [
-  {
-    label: "Qualify",
-    layer: "Pipeline",
-    desc: "Map workload fit before anyone demos Gemini.",
-    runs: "Account scoring, RAG vs batch vs agents, budget owner",
-    blocker: "AE chases logos with no technical sponsor inside the account.",
-  },
+const deploymentStages = [
   {
     label: "Discover",
-    layer: "Technical",
-    desc: "Surface the questions Swiss CIOs actually ask in the room.",
-    runs: "Data residency, inference cost at scale, migration path",
-    blocker: "OpenAI or Azure already has mindshare before Google gets a fair hearing.",
+    layer: "Intake",
+    desc: "Map stakeholders, data boundaries and who can say yes.",
+    runs: "Call arrives, language detect, intent classify",
+    blocker: "Procurement cycles and too many stakeholders, no single owner.",
   },
   {
-    label: "Prove",
-    layer: "POV",
-    desc: "Design a 30-day outcome legal and the CFO can defend.",
-    runs: "Scoped Vertex POC, one KPI, exec readout",
-    blocker: "POC stays in sandbox because success criteria were never agreed.",
+    label: "Decide",
+    layer: "Governance",
+    desc: "Align legal, IT and the business on what shipped means.",
+    runs: "Eval criteria, audit trail, sign-off path",
+    blocker: "Legal and IT want different guarantees than the business.",
   },
   {
-    label: "Close",
-    layer: "Commercial",
-    desc: "Get procurement, legal and IT to yes without restarting.",
-    runs: "DPA review, workload pricing model, rollout plan",
-    blocker: "Deal stalls at contract while the champion loses internal cover.",
+    label: "Build",
+    layer: "Orchestration",
+    desc: "Prototype on real traffic, not sandbox demos.",
+    runs: "Routing, context load, knowledge retrieval",
+    blocker: "Edge cases in DE, FR and IT break trust before go-live.",
   },
   {
-    label: "Expand",
-    layer: "Adoption",
-    desc: "Land one workload, then grow consumption inside the org.",
-    runs: "Champion playbook, co-sell motion, usage review cadence",
-    blocker: "First workload goes live but no internal owner drives the next one.",
+    label: "Deploy",
+    layer: "Execution",
+    desc: "Eval gates, rollback plans, production sign-off.",
+    runs: "Generate, safety filter, voice synthesis",
+    blocker: "Fear of passenger-facing voice AI in a regulated airport.",
+  },
+  {
+    label: "Scale",
+    layer: "Governance",
+    desc: "Handoff, monitoring and ownership inside the org.",
+    runs: "Eval gate, audit log, rollback trigger",
+    blocker: "Adoption fades without an internal owner after launch.",
   },
 ] as const;
 
-function GtmDealSystem({
-  accentColor,
+function DeploymentSystem({
   reduceMotion,
   activeStageIdx,
   onStageSelect,
@@ -274,9 +271,8 @@ function GtmDealSystem({
   reduceMotion: boolean | null;
   activeStageIdx: number;
   onStageSelect: (idx: number) => void;
-  accentColor: string;
 }) {
-  const stages = gtmStages;
+  const stages = deploymentStages;
   const active = stages[activeStageIdx] ?? stages[0];
   const R = 140;
   const cx = 200;
@@ -294,13 +290,13 @@ function GtmDealSystem({
     <section className="dossier-section-tight relative z-[2] !pt-0 !pb-6">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
         <h2 className="text-[clamp(24px,3vw,34px)] font-semibold tracking-[-0.03em] text-[var(--dossier-ink)]">
-          How I run a Zurich enterprise deal
+          How I move from zero to deployed
         </h2>
         <p className="mt-2 max-w-[52ch] text-sm text-[var(--dossier-body)]">
-          Five stages. Pick one to see the motion, what I run, and what blocks it.
+          Five stages. Pick one to see the layer, what runs, and what blocks it.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2 lg:hidden" role="tablist" aria-label="GTM stages">
+        <div className="mt-4 flex flex-wrap gap-2 lg:hidden" role="tablist" aria-label="Deployment stages">
           {stages.map((stage, i) => {
             const isActive = i === activeStageIdx;
             return (
@@ -312,14 +308,9 @@ function GtmDealSystem({
                 onClick={() => onStageSelect(i)}
                 className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                   isActive
-                    ? "border text-white"
+                    ? "border border-[#4285f4] bg-[#4285f4] text-white"
                     : "border border-[var(--dossier-line-strong)] bg-[var(--dossier-panel)] text-[var(--dossier-ink)]"
                 }`}
-                style={
-                  isActive
-                    ? { borderColor: accentColor, backgroundColor: accentColor }
-                    : undefined
-                }
               >
                 {stage.label}
               </button>
@@ -375,8 +366,8 @@ function GtmDealSystem({
                       cx={p.x}
                       cy={p.y}
                       r={nodeR}
-                      fill={isActive ? accentColor : "var(--dossier-panel)"}
-                      stroke={isActive ? accentColor : "var(--dossier-line-strong)"}
+                      fill={isActive ? "#4285f4" : "var(--dossier-panel)"}
+                      stroke={isActive ? "#4285f4" : "var(--dossier-line-strong)"}
                       strokeWidth={isActive ? "2" : "1"}
                     />
                     <text
@@ -404,7 +395,7 @@ function GtmDealSystem({
             <p className="text-lg font-semibold tracking-tight text-[var(--dossier-ink)]">
               {active.label}
             </p>
-            <p className="mt-1 text-sm font-medium" style={{ color: accentColor }}>
+            <p className="mt-1 text-sm font-medium text-[#4285f4]">
               Layer: {active.layer}
             </p>
             <p className="mt-1.5 text-sm leading-snug text-[var(--dossier-body)]">
@@ -413,7 +404,7 @@ function GtmDealSystem({
             <div className="mt-4 space-y-3">
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--dossier-muted)]">
-                  What I run
+                  What runs
                 </p>
                 <p className="mt-1 text-sm leading-snug text-[var(--dossier-ink)]">{active.runs}</p>
               </div>
@@ -443,11 +434,11 @@ export function GoogleApplicationPage() {
         className="dossier-page relative min-h-[100dvh] overflow-x-hidden"
         style={accentStyles}
       >
-        <DossierBackground accentColor={GOOGLE_ACCENT} />
+        <DossierBackground accentColor="#4285f4" />
         <SubpageHeader
           companyName="Google"
-          roleTitle="AI Sales Lead / GTM (Zurich)"
-          accentColor={GOOGLE_ACCENT}
+          roleTitle="Forward Deployed Engineer III (Zurich)"
+          accentColor="#4285f4"
         />
 
         <section className="dossier-openai-hero relative z-[2] flex min-h-[calc(100dvh-57px)] flex-col md:min-h-[calc(100dvh-57px)]">
@@ -472,10 +463,10 @@ export function GoogleApplicationPage() {
 
               <div className="max-w-[760px] md:col-start-1 md:row-start-1">
                 <h1 className="dossier-hero-title max-w-[18ch]" style={{ fontSize: "clamp(30px, 8.2vw, 64px)" }}>
-                  Enterprise AI seller who has been the buyer.
+                  Enterprise AI leader, builder and founder.
                 </h1>
                 <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-[var(--dossier-body)] md:mt-10 md:text-[17px] md:leading-[1.65]">
-                  A decade in sales. AI Lead at Zurich Airport on the buyer side. Founder of KI-Unlocked selling into regulated Swiss accounts. I know why a CIO picks OpenAI over Vertex, and how to reframe on workload fit, compliance and proof-of-value that survives procurement.
+                  Turning frontier AI into production across startups and large organisations. AI Lead at Zurich Airport, founder of KI-Unlocked, helping 10+ companies become AI-native. GPT-3 since 2020, with 15+ AI applications built.
                 </p>
                 <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 md:mt-10">
                   <a
@@ -519,7 +510,7 @@ export function GoogleApplicationPage() {
 
         <section className="dossier-section relative z-[2] pt-9">
           <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: GOOGLE_ACCENT }}>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4285f4]">
               Why me
             </p>
             <h2 className="mt-2 text-[clamp(28px,3.5vw,42px)] font-semibold tracking-[-0.04em] text-[var(--dossier-ink)]">
@@ -528,21 +519,21 @@ export function GoogleApplicationPage() {
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               <article className="flex flex-col rounded-xl border border-[var(--dossier-line)] bg-[var(--dossier-panel)] p-6 pb-7">
                 <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#4285f4]/[0.08]">
-                  <Target className="h-6 w-6 text-[#4285f4]" />
+                  <Workflow className="h-6 w-6 text-[#4285f4]" />
                 </div>
                 <h3 className="text-[15px] font-semibold tracking-tight text-[var(--dossier-ink)]">
-                  Buyer and seller
+                  Enterprise deployment
                 </h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-[var(--dossier-muted)]">
-                  Discovery that surfaces real workload fit for Vertex and Gemini.
+                  Discovery to production to governance. Full path.
                 </p>
                 <div className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-2 pt-6">
                   {[
-                    { icon: Search, label: "Qualify" },
-                    { icon: Building2, label: "Discover" },
-                    { icon: ArrowUpRight, label: "Prove" },
-                    { icon: Users, label: "Close" },
-                    { icon: ShieldCheck, label: "Expand" },
+                    { icon: Search, label: "Discover" },
+                    { icon: Building2, label: "Build" },
+                    { icon: ArrowUpRight, label: "Deploy" },
+                    { icon: Users, label: "Adopt" },
+                    { icon: ShieldCheck, label: "Govern" },
                   ].map((step, i) => (
                     <React.Fragment key={step.label}>
                       <div className="flex flex-col items-center gap-1">
@@ -559,13 +550,13 @@ export function GoogleApplicationPage() {
 
               <article className="flex flex-col rounded-xl border border-[var(--dossier-line)] bg-[var(--dossier-panel)] p-6 pb-7">
                 <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#4285f4]/[0.08]">
-                  <Rocket className="h-6 w-6 text-[#4285f4]" />
+                  <Cpu className="h-6 w-6 text-[#4285f4]" />
                 </div>
                 <h3 className="text-[15px] font-semibold tracking-tight text-[var(--dossier-ink)]">
-                  Land-and-expand
+                  AI builder
                 </h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-[var(--dossier-muted)]">
-                  30-day POV milestones for Swiss deals that run 12+ months.
+                  15+ products. Agents, RAG, voice AI, eval loops.
                 </p>
                 <div className="mt-auto flex items-center gap-3 pt-6">
                   {[Bot, FileText, Mic, Database, MessageSquareText].map((Icon, i) => (
@@ -584,10 +575,10 @@ export function GoogleApplicationPage() {
                   <Users className="h-6 w-6 text-[#4285f4]" />
                 </div>
                 <h3 className="text-[15px] font-semibold tracking-tight text-[var(--dossier-ink)]">
-                  Competitive honesty
+                  Business x Engineering
                 </h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-[var(--dossier-muted)]">
-                  I say where OpenAI wins, then anchor Google on the workload that fits.
+                  Translate between executives, engineers and end users to keep projects moving.
                 </p>
                 <div className="mt-auto pt-6">
                   <svg viewBox="0 0 220 90" className="w-full max-w-[220px]" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -615,12 +606,12 @@ export function GoogleApplicationPage() {
             <div className="mt-4">
               <LoomVideoFrame
                 companyName="Google"
-                roleTitle="AI Sales Lead / GTM (Zurich)"
+                roleTitle="Forward Deployed Engineer III (Zurich)"
                 loomUrl="https://www.loom.com/share/054ec870f2c448928570797160ccc6b0"
                 videoTitle="Quick Introduction"
                 videoSubtitle="Who I am in 90 seconds."
                 playInModal
-                accentColor={GOOGLE_ACCENT}
+                accentColor="#4285f4"
                 showChapters={false}
               />
               <TerenceAIAskBar />
@@ -637,7 +628,7 @@ export function GoogleApplicationPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: EASE_OUT_STRONG }}
             >
-              Three recent deals
+              Three recent deployments
             </motion.h2>
 
             <motion.article
@@ -755,8 +746,7 @@ export function GoogleApplicationPage() {
           </div>
         </section>
 
-        <GtmDealSystem
-          accentColor={GOOGLE_ACCENT}
+        <DeploymentSystem
           reduceMotion={reduceMotion}
           activeStageIdx={activeStageIdx}
           onStageSelect={setActiveStageIdx}
@@ -815,7 +805,7 @@ export function GoogleApplicationPage() {
                 I&apos;d rather show you than tell you.
               </h2>
               <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-[var(--dossier-muted)] md:text-[15px]">
-                30 minutes. I&apos;ll walk you through how I qualify a Zurich account, run discovery on Vertex, and where I think Google&apos;s DACH enterprise play should go next.
+                30 minutes. I&apos;ll walk you through a live deployment, the decisions behind it, and where I think Google Cloud&apos;s enterprise AI play should go next.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <a
