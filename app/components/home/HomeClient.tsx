@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Cpu, Brain, TrendingUp, Bot, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ProductVisual } from "@/app/components/shared/ProductVisual";
 
 type Project = {
@@ -14,49 +14,6 @@ type Project = {
   accent: string;
   visual: string;
 };
-
-const targetedRoles = [
-  {
-    company: "OpenAI",
-    role: "Forward Deployed Engineer",
-    location: "Zurich",
-    path: "/openai",
-    domain: "openai.terencela.com",
-    accentColor: "#10a37f",
-    icon: Cpu,
-    tagline: "Production model evals and Swiss nDSG guardrails",
-  },
-  {
-    company: "Anthropic",
-    role: "Applied AI Architect, Industries",
-    location: "Zurich",
-    path: "/anthropic",
-    domain: "anthropic.terencela.com",
-    accentColor: "#d97706",
-    icon: Brain,
-    tagline: "FINMA-conscious Claude enterprise integration",
-  },
-  {
-    company: "Google",
-    role: "Forward Deployed Engineer III",
-    location: "Zurich",
-    path: "/google",
-    domain: "google.terencela.com",
-    accentColor: "#4285f4",
-    icon: TrendingUp,
-    tagline: "Vertex AI deployments and Gemini agent workflows",
-  },
-  {
-    company: "Salesforce",
-    role: "Forward Deployed Engineer",
-    location: "Zurich",
-    path: "/salesforce",
-    domain: "salesforce.terencela.com",
-    accentColor: "#00a1e0",
-    icon: Bot,
-    tagline: "Agentforce and Data Cloud execution",
-  },
-];
 
 const currentProjects: Project[] = [
   {
@@ -238,7 +195,6 @@ export default function HomeClient() {
           TERENCE <span>LA</span>
         </a>
         <nav aria-label="Primary navigation">
-          <a href="#targeted-roles">Zurich AI Roles</a>
           <a href="#now">Building now</a>
           <a href="#past">Past ventures</a>
           <a href="#principles">Principles</a>
@@ -247,82 +203,6 @@ export default function HomeClient() {
           LinkedIn ↗
         </a>
       </header>
-
-      <section className="relative overflow-hidden border-b border-zinc-800 bg-[#05070d] px-4 py-10 md:px-8" id="targeted-roles">
-        <div className="pointer-events-none absolute inset-0 opacity-80">
-          <div className="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
-          <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl">
-          <div className="mb-7 grid gap-5 md:grid-cols-[1.2fr_1fr] md:items-end">
-            <div>
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-emerald-300">
-                <Sparkles className="h-4 w-4" />
-                Custom candidate dossiers
-              </div>
-              <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
-                Four role-specific pages built for Zurich hiring panels.
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-zinc-400 md:justify-self-end">
-              Each page is tailored to one company and one role. It shows execution thinking, not generic portfolio claims.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {targetedRoles.map((role) => {
-              const Icon = role.icon;
-              return (
-                <Link
-                  key={role.company}
-                  href={`https://${role.domain}`}
-                  className="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 transition-colors hover:border-zinc-600"
-                >
-                  <div
-                    className="relative flex h-36 items-end overflow-hidden border-b border-zinc-800 p-4"
-                    style={{
-                      background: `radial-gradient(circle at 80% 20%, ${role.accentColor}33, transparent 55%), linear-gradient(135deg, #0a0b0f, #07080b)`,
-                    }}
-                  >
-                    <span
-                      className="absolute right-4 top-4 text-5xl font-semibold tracking-tight opacity-[0.08]"
-                      aria-hidden="true"
-                    >
-                      {role.company}
-                    </span>
-                    <span
-                      className="relative rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-[0.15em]"
-                      style={{
-                        borderColor: `${role.accentColor}66`,
-                        color: role.accentColor,
-                        backgroundColor: `${role.accentColor}1A`,
-                      }}
-                    >
-                      {role.company}
-                    </span>
-                  </div>
-
-                  <div className="p-4">
-                    <div className="mb-2 flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-white">
-                        <Icon className="h-4 w-4" style={{ color: role.accentColor }} />
-                        <span className="text-sm font-semibold">{role.role}</span>
-                      </div>
-                      <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-colors group-hover:text-zinc-200" />
-                    </div>
-                    <p className="text-sm leading-relaxed text-zinc-400">{role.tagline}</p>
-                    <div className="mt-4 flex items-center justify-between border-t border-zinc-800 pt-2 text-[11px] text-zinc-500">
-                      <span>{role.domain}</span>
-                      <span>{role.location}, CH</span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* Main Hero */}
       <section className="hero" id="top">
@@ -335,8 +215,8 @@ export default function HomeClient() {
             I create apps — at Zurich Airport, for clients, and at terencela.com/labs. Building with GPT since 2020. 15+ products shipped. Forbes 30 Under 30. 2× TEDx.
           </p>
           <div className="hero-actions">
-            <a href="#targeted-roles" className="button-primary">View Target Role Dossiers <span>↓</span></a>
-            <a href="#now" className="text-link">Explore active builds</a>
+            <a href="#now" className="button-primary">Explore active builds <span>↓</span></a>
+            <a href="https://about.terencela.com" target="_blank" rel="noopener noreferrer" className="text-link">Chat with TerenceAI ↗</a>
           </div>
         </div>
         <div className="hero-index" aria-label="Portfolio summary">
