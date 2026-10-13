@@ -213,8 +213,8 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   display: grid;
   grid-template-columns: 44% 1fr;
-  min-height: 385px;
-  padding: 20px;
+  min-height: 250px;
+  padding: 16px;
   text-align: left;
   border: 0;
   border-right: 1px solid var(--line);
@@ -226,16 +226,16 @@ a { color: inherit; text-decoration: none; }
 }
 .project-card:hover { background: #101117; }
 .project-card:hover .card-arrow { transform: translate(4px, -4px); color: white; }
-.card-topline { position: absolute; top: 19px; left: 20px; right: 20px; display: flex; justify-content: space-between; color: #595a63; font-size: 10px; z-index: 3; }
-.stage-badge { padding: 6px 8px; background: color-mix(in srgb, var(--accent) 16%, #101116); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); text-transform: uppercase; letter-spacing: .1em; font-size: 8px; }
-.card-copy { padding: 76px 35px 22px 30px; align-self: stretch; display: flex; flex-direction: column; }
+.card-topline { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; color: #595a63; font-size: 10px; z-index: 3; }
+.stage-badge { padding: 4px 6px; background: color-mix(in srgb, var(--accent) 16%, #101116); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); text-transform: uppercase; letter-spacing: .1em; font-size: 8px; }
+.card-copy { padding: 36px 24px 16px 20px; align-self: stretch; display: flex; flex-direction: column; }
 .card-copy small, .modal-copy > small { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 9px; }
-.card-copy h3 { margin: 15px 0 13px; font-size: 30px; letter-spacing: -.04em; }
-.card-copy p { color: #9a9ba4; font-size: 13px; line-height: 1.62; margin: 0; }
-.evidence { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+.card-copy h3 { margin: 8px 0 8px; font-size: 22px; letter-spacing: -.03em; }
+.card-copy p { color: #9a9ba4; font-size: 12.5px; line-height: 1.55; margin: 0; }
+.evidence { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
 .evidence span { color: #5e5f67; font-size: 8px; text-transform: uppercase; letter-spacing: .1em; display: block; }
-.evidence b { display: block; margin-top: 7px; font-size: 11px; font-weight: 500; }
-.card-arrow { position: absolute; bottom: 22px; right: 23px; color: #5c5d66; transition: all .2s ease; }
+.evidence b { display: block; margin-top: 4px; font-size: 11px; font-weight: 500; }
+.card-arrow { position: absolute; bottom: 16px; right: 18px; color: #5c5d66; transition: all .2s ease; }
 
 .project-visual {
   width: 100%;
@@ -243,7 +243,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 55px 22px 25px;
+  padding: 35px 18px 18px;
   background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 62%);
   border-right: 1px solid var(--line);
 }
@@ -415,18 +415,54 @@ footer h2 { margin: 0; font-size: clamp(45px, 5vw, 80px); line-height: 1; letter
   .section-heading { padding: 0 8px 38px; display: block; }
   .section-heading > p { margin-top: 24px; }
   .section-heading h2 { font-size: 54px; }
-  .project-card { grid-template-columns: 1fr; padding: 15px; min-height: auto; }
-  .project-card .project-visual { min-height: 270px; margin: -15px -15px 0; width: calc(100% + 30px); border-right: 0; border-bottom: 1px solid var(--line); }
+  .project-card { grid-template-columns: 1fr; padding: 12px; min-height: auto; }
+  .project-card .project-visual {
+    min-height: 105px;
+    max-height: 130px;
+    margin: -12px -12px 0;
+    width: calc(100% + 24px);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 16px;
+  }
+  .project-card .project-visual .node-map {
+    height: 60px;
+    margin-top: 6px;
+  }
+  .project-card .project-visual .node-map::before,
+  .project-card .project-visual .node-map::after {
+    inset: 12px 10px;
+  }
+  .project-card .project-visual .node-map b {
+    padding: 5px 8px;
+    font-size: 8px;
+  }
+  .project-card .project-visual .twin-orbits {
+    height: 60px;
+  }
+  .project-card .project-visual .shield-mark {
+    width: 48px;
+    height: 54px;
+  }
+  .project-card .project-visual .avatar-ring {
+    height: 58px;
+  }
+  .project-card .project-visual .wave {
+    height: 38px;
+  }
   .dossier-page .project-card .project-visual.visual-messages {
-    padding: 24px 8px 8px;
+    padding: 16px 8px 8px;
   }
   .dossier-page .project-card .project-visual.visual-messages .phone-pair {
-    transform: translateX(-2px) scale(0.56);
-    margin: -52px auto -74px;
+    transform: translateX(-2px) scale(0.48);
+    margin: -48px auto -64px;
   }
-  .card-copy { padding: 35px 15px 25px; min-height: 280px; }
-  .card-topline { left: 15px; right: 15px; }
-  .card-arrow { right: 20px; }
+  .card-copy { padding: 16px 12px 10px; min-height: auto; }
+  .card-copy h3 { font-size: 20px; margin: 6px 0 4px; }
+  .card-copy p { font-size: 12px; line-height: 1.45; }
+  .evidence { margin-top: 8px; padding-top: 8px; }
+  .card-topline { left: 12px; right: 12px; top: 12px; }
+  .card-arrow { right: 14px; bottom: 12px; }
   .past-section { padding: 85px 20px; }
   .past-row { grid-template-columns: 28px 1fr; gap: 14px; padding: 25px 0; }
   .past-row > p, .past-proof { grid-column: 2; margin: 0; }
