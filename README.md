@@ -2,9 +2,9 @@
 
 **AI Lead at Zurich Airport · Tech founder · Forbes 30 Under 30 · 2× TEDx speaker**
 
-I like spotting trends early, building things fast and figuring out how far I can push technology.
+I've built **around 60 digital products**. I like spotting trends early, building things fast and figuring out how far I can push technology.
 
-I started experimenting with GPT-2 in 2019. Since then, I've led AI in three corporate roles, built 50+ AI products and given 50+ talks and keynotes. My background is in startups, sales and finance.
+I started experimenting with GPT-2 in 2019. Since then, I've led AI in three corporate roles and given 50+ talks and keynotes. My background is in startups, sales and finance.
 
 **Lately, I've been trying to figure out how much of a software company I can run on my own.**
 
