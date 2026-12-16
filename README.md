@@ -6,7 +6,9 @@ I've built **around 60 digital products**. I like spotting trends early, buildin
 
 I started experimenting with GPT-2 in 2019. Since then, I've led AI in three corporate roles and given 50+ talks and keynotes. My background is in startups, sales and finance.
 
-**Lately, I've been trying to figure out how much of a software company I can run on my own.**
+**How big of a software and content factory can one person run?**
+
+That's what I've been trying to find out.
 
 [Website](https://terencela.com) · [Projects](https://xp.terencela.com) · [LinkedIn](https://www.linkedin.com/in/terencela) · [Me, Myself & AI](https://terencela.substack.com)
 
