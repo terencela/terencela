@@ -1,53 +1,64 @@
-# Hi, I'm Terence La from Zurich! <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="25px"> 
+# Hi, I'm Terence La from Zurich! 👋
 
-## Terence La | terencela
+**AI Lead at Zurich Airport · Tech founder · Forbes 30 Under 30 · 2× TEDx speaker**
 
-I'm a founder and AI product person from Zurich.
+I like spotting trends early, building things fast and figuring out how far I can push technology.
 
-At the moment, I lead AI initiatives at Zurich Airport.
-Outside of that, I build things around AI, privacy, communication, and
-products that people might actually use more than once.
+I started experimenting with GPT-2 in 2019. Since then, I've led AI in three corporate roles, built 50+ AI products and given 50+ talks and keynotes. My background is in startups, sales and finance.
 
-Before this, I led AI in two corporate roles and spent a lot of time in
-startups, finance, growth, and product.
+**Lately, I've been trying to figure out how much of a software company I can run on my own.**
+
+[Website](https://terencela.com) · [Projects](https://xp.terencela.com) · [LinkedIn](https://www.linkedin.com/in/terencela) · [Me, Myself & AI](https://terencela.substack.com)
 
 ## What I'm working on
-I've gone from 1 startup per year (2013-2024) to 10 useful digital products since 2025.
-Here are rough descriptions of what keeps me busy.
 
-**B2C**
-A suite of communication tools that makes people become better communicators, e.g.
-- **Vibe Translator**  
-  Transforms every time you ask "what does she mean?" into communication fixed.
-- **Rehearse**  
-  Prepares you for tough conversations.
-- **Asia Bridge**
-  Teaches you how to understand different cultures in Asia.
-and more...
+I've gone from roughly **one startup a year (2013–2024)** to building **10 digital products in 2025** and **around 30 in 2026**.
 
-**B2B**
-A suite of tools to make companies more safe and strong:
-- new monetization layer for companies
-- privacy tool
-- an AI OS for engineering
+Here's a small selection of what keeps me busy.
 
-Most current products are private while I test and improve them. I’m planning
-to open-source more reusable parts, reference implementations, and build notes
-over time.
+### AI & software engineering
 
+- **Dark Factory** — Can I go to bed with a rough idea and wake up to working software? One agent writes the code. Another checks it against tests the first one never sees.
+- **[Spacedive](https://github.com/terencela/spacedive)** — Say the task. Your Mac does it. Try “Archive the email from Lena.”
+- **Sanskrit AI Harness** — What can ancient Sanskrit grammar teach us about structuring AI reasoning?
+- An AI operating system for engineering and planning firms.
+- A shared memory for my coding agents so I don't have to explain myself every time I switch tools.
 
-## Background
+### Products & businesses
 
-Forbes 30 Under 30 · 2× TEDx speaker · 8 prizes in 17 hackathons, 11 other innovation awards · HSG Business Innovation
+- A new monetization layer for companies.
+- Privacy tools that replace sensitive information before it reaches an AI model.
+- A suite of tools to help people become better communicators, including
+  - **[Vibe Translator](https://vibes.terencela.com)** — For every time you ask yourself, *“What does she mean?”*
+  - **Rehearse** — Practice a tough conversation before you have it.
+  - **[Asia Bridge](https://asia.terencela.com)** — Navigate cultural differences across Asia.
 
-I build mainly with TypeScript, React/Next.js, Python, Supabase, Chrome
-extensions, and whatever AI model or tool best fits the problem.
+### Other rabbit holes
 
-[Website](https://terencela.com) ·
-[Product portfolio](https://xp.terencela.com) ·
-[LinkedIn](https://www.linkedin.com/in/terencela)
+- Building an [AI version of myself](https://about.terencela.com).
+- Giving a [16-floor building in San Francisco](https://github.com/terencela/frontier-agent) its own AI concierge.
+- Simulating how people use a product before putting it in front of real users.
+- Recreating Davos in 3D.
 
-## Prizes
+Most of my work lives in private repositories. Occasionally, I open-source something that might be useful to others.
+
+## Outside of GitHub
+
+I gave two TEDx talks about questions I've spent years trying to answer.
+
+- **The Power of Experimentation** · TEDxEDHEC — How do you find out what you're actually capable of?
+- **The Paradox of Effort** · TEDxHECParis — Why doesn't working twice as hard get you twice as far?
+
+I also write [Me, Myself & AI](https://terencela.substack.com) about what I'm building, what breaks and what I'd do differently.
+
+## What I build with
+
+Mostly TypeScript, Python, Rust, React, Next.js, Supabase, browser extensions and whatever AI model or tool best fits the problem.
+
+**M.A. Business Innovation, University of St. Gallen · 8 hackathon prizes · 11 other innovation awards**
+
+<details>
+<summary>Hackathons, competitions &amp; other achievements</summary>
 
 **Hackathons**
 - 2017, START Hack (MLH), 3rd Prize Overall Winner, out of 89 groups
@@ -71,5 +82,7 @@ extensions, and whatever AI model or tool best fits the problem.
 - 2021, Toastmasters International, 3rd Prize in Impromptu Speech (Zurich & St.Gallen)
 - 2023, Lucerne Dialogue, 45 European Leaders under 45
 - 2023, Nova Talents, Fellow
+
+</details>
 
 terencela.yt@gmail.com
