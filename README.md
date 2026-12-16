@@ -14,7 +14,7 @@ I started experimenting with GPT-2 in 2019. Since then, I've led AI in three cor
 
 I've gone from roughly **one startup a year (2013–2024)** to building **10 digital products in 2025** and **around 30 in 2026**.
 
-Here's a small selection of what keeps me busy.
+**A few of the 60 or so digital products I’ve built**, plus a handful of experiments I’m still playing with.
 
 ### AI & software engineering
 
