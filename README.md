@@ -14,7 +14,7 @@ That's what I've been trying to find out.
 
 ## What I'm working on
 
-I've gone from roughly **one startup a year (2013–2024)** to building **10 digital products in 2025** and **around 30 in 2026**.
+I've gone from roughly **one startup a year (2013–2023)** to building **10 digital products in 2025** and **around 30 in 2026**.
 
 **A few of the 60 or so digital products I’ve built**, plus a handful of experiments I’m still playing with.
 
