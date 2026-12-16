@@ -85,4 +85,4 @@ Mostly TypeScript, Python, Rust, React, Next.js, Supabase, browser extensions an
 
 </details>
 
-terencela.yt@gmail.com
+`terencela.yt@gmail.com`
