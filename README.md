@@ -2,9 +2,9 @@
 
 **AI Lead at Zurich Airport · Tech founder · Forbes 30 Under 30 · 2× TEDx speaker**
 
-I build with new technology to see how far I can push it. I started experimenting with GPT-2 in 2019.
+I build with new technology to see how far I can push it. Back in 2019, I started experimenting with GPT-2.
 
-I come from startups, sales and finance. I've since led AI in three corporate roles.
+My background is in startups, sales and finance. I've since led AI in three corporate roles.
 
 **How big of a software and content factory can one person run?**
 
